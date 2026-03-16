@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #0d9488;
+  --color-primary-light: #14b8a6;
+  --color-primary-dark: #0f766e;
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-sidebar: #0f172a;
+  --color-sidebar-hover: #1e293b;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --brand-rgb: 13, 148, 136;
+  --brand-rgb-light: 20, 184, 166;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --glass-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --sidebar-bg: rgba(255, 255, 255, 0.85);
+  --sidebar-border: rgba(226, 232, 240, 0.6);
+  --background: #f8fafc;
+  --foreground: #1e293b;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(51, 65, 85, 0.8);
+  --glass-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --sidebar-bg: rgba(15, 23, 42, 0.85);
+  --sidebar-border: rgba(51, 65, 85, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glass System ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card-hover {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.2s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--brand-rgb), 0.3);
+  box-shadow: 0 4px 12px rgba(var(--brand-rgb), 0.08);
+}
+
+.glass-header {
+  background: rgba(248, 250, 252, 0.85);
+  backdrop-filter: blur(24px) saturate(1.2);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.dark .glass-header {
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom-color: rgba(51, 65, 85, 0.6);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass-subtle {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(51, 65, 85, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Shadows ── */
+.shadow-glass { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02); }
+.shadow-glass-lg { box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.03); }
+.shadow-teal { box-shadow: 0 4px 14px rgba(var(--brand-rgb), 0.15), 0 1px 3px rgba(var(--brand-rgb), 0.08); }
+.shadow-violet { box-shadow: 0 4px 14px rgba(139, 92, 246, 0.15), 0 1px 3px rgba(139, 92, 246, 0.08); }
+
+.dark .shadow-glass { box-shadow: 0 1px 3px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.1); }
+.dark .shadow-glass-lg { box-shadow: 0 4px 16px rgba(0,0,0,0.2), 0 1px 4px rgba(0,0,0,0.1); }
+
+/* ── Mesh Gradient Background ── */
+.mesh-gradient { position: relative; }
+.mesh-gradient::before,
+.mesh-gradient::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.mesh-gradient::before {
+  width: 600px; height: 600px;
+  top: -10%; left: 5%;
+  background: rgba(var(--brand-rgb), 0.08);
+  filter: blur(80px);
+}
+.mesh-gradient::after {
+  width: 500px; height: 500px;
+  bottom: 10%; right: 5%;
+  background: rgba(139, 92, 246, 0.06);
+  filter: blur(80px);
+}
+.dark .mesh-gradient::before {
+  background: rgba(var(--brand-rgb), 0.05);
+}
+.dark .mesh-gradient::after {
+  background: rgba(139, 92, 246, 0.04);
+}
+
+/* ── Glow effects ── */
+.glow-teal { box-shadow: 0 0 20px rgba(var(--brand-rgb), 0.1); }
+.glow-violet { box-shadow: 0 0 20px rgba(139, 92, 246, 0.08); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.35); }
+
+.dark ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.15); }
+.dark ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.3); }
+
+/* ── Tabular Numbers ── */
+td, th, .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ── Remove number input spinners ── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Shine animation ── */
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  transform: rotate(30deg);
+  animation: shine 4s infinite;
+  pointer-events: none;
+}
+
+/* ── Dark mode transition ── */
+html.dark {
+  color-scheme: dark;
+}
